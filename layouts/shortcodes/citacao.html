@@ -1,0 +1,15 @@
+{{- /* Citação em bloco com fonte.
+  {{< citacao obra="Confissões" autor="Santo Agostinho" >}}
+  Texto da citação.
+  {{< /citacao >}}
+  Sem fonte, basta o > do markdown. */ -}}
+<figure class="citacao">
+  <blockquote>{{ .Inner | .Page.RenderString (dict "display" "block") }}</blockquote>
+  {{- if or (.Get "obra") (.Get "autor") }}
+  <figcaption>
+    <div class="separador"></div>
+    {{ with .Get "obra" }}<cite>{{ . }}</cite>{{ end }}
+    {{ with .Get "autor" }}<span class="citacao-autor">{{ . }}</span>{{ end }}
+  </figcaption>
+  {{- end }}
+</figure>

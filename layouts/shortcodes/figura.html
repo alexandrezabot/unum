@@ -1,0 +1,8 @@
+{{- /* Mesma interface do /az/:
+  {{< figura src="/img/x.jpg" alt="..." caption="..." tamanho="pequena|media|grande" pos="esquerda|direita|centro" >}} */ -}}
+{{ $tamanho := .Get "tamanho" | default "grande" }}
+{{ $pos := .Get "pos" | default "centro" }}
+<figure class="figura figura-{{ $tamanho }} figura-{{ $pos }}">
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" loading="lazy">
+  {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

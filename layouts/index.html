@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="apresentacao prosa">
+  {{ .Content }}
+</section>
+
+<section class="bloco">
+  <h2>Boletim Unum</h2>
+  <p class="bloco-frase">{{ site.Params.frase_boletim }}</p>
+  <p><a class="botao" href="{{ site.Params.assinatura }}" target="_blank" rel="noopener">Assinar gratuitamente</a></p>
+  {{ with first 3 (where site.RegularPages "Section" "boletim").ByDate.Reverse }}
+  <div class="cards">
+    {{ range . }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ end }}
+</section>
+
+<section class="bloco bloco-youtube">
+  <div class="separador"></div>
+  <p><a class="botao botao-sec" href="{{ site.Params.youtube }}" target="_blank" rel="noopener">Ver o canal</a></p>
+</section>
+{{ end }}

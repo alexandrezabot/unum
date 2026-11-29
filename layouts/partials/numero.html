@@ -1,0 +1,4 @@
+{{- /* Número da edição a partir do nome do arquivo (01.md → 1), como no /az/ */ -}}
+{{- $n := "" -}}
+{{- with .File }}{{ $n = strings.TrimLeft "0" .TranslationBaseName }}{{ end -}}
+{{- return (cond (eq $n "") "0" $n) -}}

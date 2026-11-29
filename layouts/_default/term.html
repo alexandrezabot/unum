@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="abertura">
+  <p class="label"><a href="{{ "/boletim/" | relURL }}">Boletim Unum</a></p>
+  <h1>{{ .Title }}</h1>
+  <div class="separador"></div>
+  <p class="meta">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "edição" "edições" }}</p>
+</header>
+
+<div class="cards">
+  {{ range .Pages.ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}
+</div>
+
+<p class="voltar"><a href="{{ "/boletim/" | relURL }}">← Todas as edições</a></p>
+{{ end }}

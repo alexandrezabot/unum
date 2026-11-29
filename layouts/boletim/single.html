@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="edicao">
+  <header class="abertura">
+    <p class="label">
+      {{- with .GetTerms "temas" -}}
+        {{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+      {{- else -}}
+        <a href="{{ "/boletim/" | relURL }}">Boletim Unum</a>
+      {{- end -}}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="linha-fina">{{ . }}</p>{{ end }}
+    <div class="separador"></div>
+    <p class="meta">Nº {{ partial "numero.html" . }} · {{ .Date | time.Format ":date_long" }} · {{ .ReadingTime }} min</p>
+  </header>
+
+  <div class="prosa corpo">
+    {{ .Content }}
+  </div>
+
+  {{ partial "inscricao.html" (dict) }}
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="edicao-nav" aria-label="Edições">
+    {{ with .PrevInSection }}<a class="anterior" href="{{ .RelPermalink }}"><span class="edicao-nav-rot">← Edição anterior</span>{{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a class="proxima" href="{{ .RelPermalink }}"><span class="edicao-nav-rot">Próxima edição →</span>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+
+  <p class="voltar"><a href="{{ "/boletim/" | relURL }}">← Todas as edições</a></p>
+</article>
+{{ end }}

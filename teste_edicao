@@ -1,0 +1,50 @@
+#!/bin/bash
+# teste_edicao — cria (ou apaga) a edição de teste content/boletim/00.md
+# O arquivo está no .gitignore e é rascunho: nunca vai para o GitHub nem para o site.
+# Uso: ./teste_edicao          cria o arquivo e mostra como ver
+#      ./teste_edicao apaga    remove o arquivo
+set -e
+cd "$(dirname "$0")"
+arq="content/boletim/00.md"
+if [ "$1" = "apaga" ]; then rm -f "$arq"; echo "Removido: $arq"; exit 0; fi
+cat > "$arq" <<'FIM'
+---
+title: "Edição de teste"
+date: 2026-12-06
+draft: true
+description: "Página de teste do layout. Fica só na sua máquina: o arquivo está no .gitignore e, como rascunho, nunca é publicado."
+temas: ["Teste"]
+destaque: 1
+---
+
+Este parágrafo testa o corpo do texto, em Inter 18 px, com entrelinha de 1.7 e largura máxima de 680 px. Aqui vai um [link de exemplo](https://unum.profzabot.com.br/boletim/) e uma **palavra em ênfase**. O separador decimal é o ponto, como em 3.14.
+
+## Uma seção do texto
+
+Segundo parágrafo, para conferir o espaçamento depois de um título de seção. Uma fórmula na linha, \(E = mc^2\), e outra em bloco:
+
+$$
+\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+$$
+
+> Citação simples, feita só com o sinal de maior do markdown. Aparece com as aspas em ametista e sem borda lateral.
+
+{{< citacao obra="Nome da obra" autor="Nome do autor" >}}
+Citação com fonte, feita com o shortcode citacao. A obra aparece em cobalto e o autor em caixa alta.
+{{< /citacao >}}
+
+### Uma subseção
+
+Último parágrafo antes da assinatura.
+
+*Prof. Alexandre Zabot*
+
+---
+
+## Referências
+
+- Autor, A. (2026). *Título de uma obra de referência*. Editora. [Link](https://unum.profzabot.com.br/)
+- Autor, B. (2025). *Outro título*. Revista, 12, 34.
+FIM
+echo "Criado: $arq"
+echo "Rode: hugo server -D   e abra http://localhost:1313/boletim/00/"

@@ -1,0 +1,7 @@
+{{- /* Caixa de inscrição. Uso:
+     {{ partial "inscricao.html" (dict "texto" "frase ou HTML") }}
+     Sem "texto", usa a frase padrão do boletim (params.frase_boletim). */ -}}
+<aside class="inscricao">
+  <div class="inscricao-texto">{{ with .texto }}{{ . }}{{ else }}<p>{{ site.Params.frase_boletim }}</p>{{ end }}</div>
+  <p class="inscricao-acao"><a class="botao" href="{{ site.Params.assinatura }}" target="_blank" rel="noopener">Assinar gratuitamente</a></p>
+</aside>

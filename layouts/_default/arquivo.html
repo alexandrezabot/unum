@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $edicoes := where site.RegularPages "Section" "boletim" }}
+<header class="abertura">
+  <p class="label"><a href="{{ "/boletim/" | relURL }}">Boletim Unum</a></p>
+  <h1>{{ .Title }}</h1>
+  <div class="separador"></div>
+</header>
+
+{{ with $edicoes }}
+  {{ range .GroupByDate "2006" }}
+  <h2 class="arquivo-ano">{{ .Key }}</h2>
+  <ul class="arquivo-lista">
+    {{ range .Pages }}
+    <li class="arquivo-item">
+      <span class="arquivo-num">Nº {{ partial "numero.html" . }}</span>
+      <span class="arquivo-data">{{ .Date | time.Format ":date_medium" }}</span>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+{{ else }}
+  <p class="vazio">As edições publicadas aparecerão aqui.</p>
+{{ end }}
+
+<p class="voltar"><a href="{{ "/boletim/" | relURL }}">← Boletim Unum</a></p>
+{{ end }}

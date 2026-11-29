@@ -1,0 +1,15 @@
+#!/bin/bash
+# nova_edicao — cria content/boletim/NN.md com o próximo número livre
+# Uso: ./nova_edicao        (ou ./nova_edicao 07 para escolher o número)
+set -e
+cd "$(dirname "$0")"
+if [ -n "$1" ]; then
+    nn=$(printf "%02d" "$((10#$1))")
+else
+    ult=$(ls content/boletim/ 2>/dev/null | grep -E '^[0-9]{2,}\.md$' | grep -v '^00\.md$' | sed 's/\.md$//' | sort -n | tail -1)
+    nn=$(printf "%02d" "$(( 10#${ult:-0} + 1 ))")
+fi
+arq="content/boletim/$nn.md"
+[ -e "$arq" ] && { echo "Já existe: $arq"; exit 1; }
+hugo new "boletim/$nn.md" >/dev/null
+echo "Criada: $arq  (draft: true; troque para false quando for publicar)"

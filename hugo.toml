@@ -1,0 +1,38 @@
+baseURL = "https://unum.profzabot.com.br/"
+languageCode = "pt-BR"
+defaultContentLanguage = "pt-br"
+title = "Unum"
+capitalizeListTitles = false
+buildFuture = true
+# a lista geral de temas (/temas/) não existe; o índice fica em /boletim/
+disableKinds = ["taxonomy"]
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML", "RSS"]
+  term = ["HTML"]
+
+[params]
+  description = "Ciência e fé, doutrina católica e testemunho, com o Prof. Alexandre Zabot."
+  # subtítulo sob o logotipo (pode mudar)
+  label = "CIÊNCIA E FÉ · PROF. ALEXANDRE ZABOT"
+  author = "Prof. Alexandre Zabot"
+  ogImage = "/img/og-unum.png"
+  assinatura = "https://newsletter.profzabot.com.br/f/a545dZ2ju15XUJEPZADLsu40hdd6JGezfYkvHmmJWNs"
+  youtube = "https://www.youtube.com/@unum.profzabot"
+  autor_url = "https://www.profzabot.com.br"
+  frase_boletim = "Artigos sobre ciência e fé e sobre doutrina católica, enviados por email, sem periodicidade fixa."
+  # vazio = sem Google Analytics
+  ga_id = ""
+
+[taxonomies]
+  tema = "temas"
+
+[permalinks.term]
+  temas = "/boletim/tema/:slug/"
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)']]

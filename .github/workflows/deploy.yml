@@ -1,0 +1,31 @@
+name: Deploy Hugo
+
+on:
+  push:
+    branches: [main]
+
+# repositórios novos dão ao GITHUB_TOKEN só leitura; o deploy precisa escrever no gh-pages
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        run: |
+          wget -q "https://github.com/gohugoio/hugo/releases/download/v0.123.7/hugo_extended_0.123.7_linux-amd64.deb"
+          sudo dpkg -i hugo_extended_0.123.7_linux-amd64.deb
+
+      - name: Build
+        run: hugo --gc --minify
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          cname: unum.profzabot.com.br
+          force_orphan: true

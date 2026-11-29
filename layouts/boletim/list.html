@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $edicoes := .RegularPages.ByDate.Reverse }}
+
+<header class="abertura">
+  <h1>{{ .Title }}</h1>
+  <div class="separador"></div>
+</header>
+
+{{ partial "inscricao.html" (dict "texto" .Content) }}
+
+{{ $destaques := where .RegularPages "Params.destaque" "gt" 0 }}
+{{ with $destaques }}
+<section class="secao">
+  <h2>Por onde começar</h2>
+  <div class="destaques">
+    {{ range .ByParam "destaque" }}
+    <a class="destaque" href="{{ .RelPermalink }}">
+      <span class="destaque-titulo">{{ .Title }}</span>
+      {{ with .Description }}<span class="destaque-resumo">{{ . }}</span>{{ end }}
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with site.Taxonomies.temas }}
+<section class="secao">
+  <h2>Temas</h2>
+  <div class="temas">
+    {{ range .Alphabetical }}
+    <a class="tema" href="{{ .Page.RelPermalink }}">
+      <span class="tema-nome">{{ .Page.Title }}</span>
+      <span class="tema-conta">{{ .Count }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="secao">
+  <h2>Últimas edições</h2>
+  {{ with first 8 $edicoes }}
+  <div class="cards">
+    {{ range . }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ else }}
+  <p class="vazio">As edições publicadas aparecerão aqui.</p>
+  {{ end }}
+</section>
+
+{{ with $edicoes }}
+<p class="todas"><a href="{{ "/boletim/arquivo/" | relURL }}">{{ if eq (len .) 1 }}Arquivo do boletim{{ else }}Todas as {{ len . }} edições{{ end }}</a></p>
+{{ end }}
+{{ end }}

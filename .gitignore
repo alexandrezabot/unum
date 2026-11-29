@@ -1,0 +1,8 @@
+/public/
+/resources/
+.hugo_build.lock
+*.swp
+*.swo
+.DS_Store
+# edição de teste local (criada por ./teste_edicao)
+/content/boletim/00.md
