@@ -21,6 +21,9 @@ disableKinds = ["taxonomy"]
   assinatura = "https://newsletter.profzabot.com.br/f/a545dZ2ju15XUJEPZADLsu40hdd6JGezfYkvHmmJWNs"
   youtube = "https://www.youtube.com/@unum.profzabot"
   autor_url = "https://www.profzabot.com.br"
+  sobre_url = "https://www.profzabot.com.br/sobre/"
+  # formulário de inscrição embutido na página do boletim (mesmo endereço da assinatura)
+  form_embed = "https://newsletter.profzabot.com.br/f/a545dZ2ju15XUJEPZADLsu40hdd6JGezfYkvHmmJWNs"
   frase_boletim = "Artigos sobre ciência e fé e sobre doutrina católica, enviados por email, sem periodicidade fixa."
   # vazio = sem Google Analytics
   ga_id = ""

@@ -1,21 +1,20 @@
 {{ define "main" }}
-<section class="apresentacao prosa">
+<header class="abertura">
+  {{ with .Params.linha_fina }}<p class="linha-fina">{{ . }}</p>{{ end }}
+  <div class="separador"></div>
+</header>
+
+<section class="apresentacao prosa corpo">
   {{ .Content }}
 </section>
 
+{{ with first 3 (where site.RegularPages "Section" "boletim").ByDate.Reverse }}
 <section class="bloco">
-  <h2>Boletim Unum</h2>
-  <p class="bloco-frase">{{ site.Params.frase_boletim }}</p>
-  <p><a class="botao" href="{{ site.Params.assinatura }}" target="_blank" rel="noopener">Assinar gratuitamente</a></p>
-  {{ with first 3 (where site.RegularPages "Section" "boletim").ByDate.Reverse }}
+  <h2>Últimas edições</h2>
   <div class="cards">
     {{ range . }}{{ partial "card.html" . }}{{ end }}
   </div>
-  {{ end }}
+  <p class="todas"><a href="{{ "/boletim/" | relURL }}">Boletim Unum</a></p>
 </section>
-
-<section class="bloco bloco-youtube">
-  <div class="separador"></div>
-  <p><a class="botao botao-sec" href="{{ site.Params.youtube }}" target="_blank" rel="noopener">Ver o canal</a></p>
-</section>
+{{ end }}
 {{ end }}

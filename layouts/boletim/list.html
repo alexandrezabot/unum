@@ -6,7 +6,8 @@
   <div class="separador"></div>
 </header>
 
-{{ partial "inscricao.html" (dict "texto" .Content) }}
+<div class="prosa corpo boletim-intro">{{ .Content }}</div>
+{{ partial "inscricao-embed.html" . }}
 
 {{ $destaques := where .RegularPages "Params.destaque" "gt" 0 }}
 {{ with $destaques }}

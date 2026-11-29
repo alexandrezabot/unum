@@ -197,24 +197,10 @@ h3 {
 }
 
 /* ---------- home ---------- */
-.apresentacao > p:first-child {
-  font-family: var(--unum-serif);
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.3;
-  color: var(--unum-second);
-  text-align: center;
-  margin: 0;
-}
-.apresentacao > p:first-child::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: var(--unum-rule-stroke);
-  background: var(--unum-accent);
-  margin: 1.4rem auto 2rem;
-}
-.apresentacao p { margin: 0 0 1.1em; }
+.apresentacao::after { content: ""; display: block; clear: both; }
+.apresentacao .figura { margin: 2.2rem auto; }
+.apresentacao .figura img { width: auto; max-width: 100%; max-height: 560px; margin: 0 auto; }
+.apresentacao hr { margin: 2.4rem auto; }
 
 .bloco { text-align: center; margin-top: 3.5rem; }
 .bloco h2 { margin-top: 0; }
@@ -344,6 +330,18 @@ h3 {
 .inscricao-texto p { margin: 0 0 1em; }
 .inscricao-acao { margin: 0.4rem 0 0; }
 .abertura + .inscricao { margin-top: 0; }
+
+/* formulário embutido (página do boletim) */
+.boletim-intro { margin-bottom: 2rem; }
+.inscricao-embed {
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  border: 1px solid var(--unum-line);
+  border-radius: var(--unum-radius);
+  padding: 8px;
+  scroll-margin-top: 24px;
+}
+.inscricao-embed iframe { display: block; width: 100%; height: 450px; border: 0; }
 
 /* ---------- seções da página do boletim ---------- */
 .secao h2 { text-align: center; margin-top: 3rem; }
@@ -485,7 +483,7 @@ h3 {
   h1 { font-size: 36px; }
   h2 { font-size: 28px; }
   h3 { font-size: 22px; }
-  .linha-fina, .apresentacao > p:first-child { font-size: 20px; }
+  .linha-fina { font-size: 20px; }
   .corpo blockquote, .citacao blockquote { font-size: 22px; }
   .topo { padding-top: 32px; }
   .topo-logo img { width: 95px; height: 29px; }
