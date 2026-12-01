@@ -1,0 +1,8 @@
+{{- /* Descrição curta da página. Usa o campo description, se existir;
+       senão o começo do texto, limpo de HTML e entidades, até 160 caracteres. */ -}}
+{{- $d := .Description -}}
+{{- if not $d -}}
+  {{- $t := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+  {{- $d = trim $t " " | truncate 160 -}}
+{{- end -}}
+{{- return $d -}}

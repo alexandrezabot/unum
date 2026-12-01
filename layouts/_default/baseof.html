@@ -7,7 +7,7 @@
   {{- $title := printf "%s · %s" .Title site.Title -}}
   {{- if .IsHome }}{{ $title = printf "%s · %s" site.Title site.Params.author }}{{ end -}}
   {{- if eq .Kind "404" }}{{ $title = printf "Página não encontrada · %s" site.Title }}{{ end -}}
-  {{- $description := .Description | default site.Params.description -}}
+  {{- $description := cond .IsPage (partial "resumo.html" .) .Description | default site.Params.description -}}
   {{- $image := site.Params.ogImage | absURL }}
 
   <title>{{ $title }}</title>

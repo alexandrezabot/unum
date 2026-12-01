@@ -17,7 +17,7 @@
     {{ range .ByParam "destaque" }}
     <a class="destaque" href="{{ .RelPermalink }}">
       <span class="destaque-titulo">{{ .Title }}</span>
-      {{ with .Description }}<span class="destaque-resumo">{{ . }}</span>{{ end }}
+      {{ with partial "resumo.html" . }}<span class="destaque-resumo">{{ . }}</span>{{ end }}
     </a>
     {{ end }}
   </div>

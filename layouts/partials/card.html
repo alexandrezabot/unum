@@ -4,6 +4,6 @@
   {{- end }}
   <h3 class="card-titulo"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
   <p class="meta">{{ .Date | time.Format ":date_long" }}</p>
-  {{ with .Description }}<p class="card-resumo">{{ . }}</p>{{ end }}
+  {{ with partial "resumo.html" . }}<p class="card-resumo">{{ . }}</p>{{ end }}
   <p class="card-mais"><a href="{{ .RelPermalink }}">Ler mais →</a></p>
 </article>
