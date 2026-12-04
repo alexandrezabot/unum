@@ -23,7 +23,8 @@
   --unum-mono:  ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* medidas */
-  --unum-measure: 680px;
+  --unum-wrap:    860px;   /* largura útil do profzabot.com.br (900 - 2×20) */
+  --unum-measure: 720px;   /* coluna de leitura (cerca de 75 caracteres a 18 px) */
   --unum-radius:  8px;
   --unum-radius-sm: 4px;
   --unum-rule-stroke: 1.5px;
@@ -177,9 +178,9 @@ h3 {
 
 /* ---------- área central ---------- */
 .conteudo {
-  max-width: calc(var(--unum-measure) + 48px);
+  max-width: calc(var(--unum-wrap) + 40px);
   margin: 0 auto;
-  padding: 56px 24px 72px;
+  padding: 56px 20px 72px;
 }
 .prosa { max-width: var(--unum-measure); margin: 0 auto; }
 

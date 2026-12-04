@@ -13,9 +13,9 @@ disableKinds = ["taxonomy"]
   term = ["HTML"]
 
 [params]
-  description = "Ciência e fé, doutrina católica e testemunho, com o Prof. Alexandre Zabot."
+  description = "Ciência & Fé, doutrina católica e testemunho, com o Prof. Alexandre Zabot."
   # subtítulo sob o logotipo (pode mudar)
-  label = "CIÊNCIA E FÉ · PROF. ALEXANDRE ZABOT"
+  label = "CIÊNCIA & FÉ · PROF. ALEXANDRE ZABOT"
   author = "Prof. Alexandre Zabot"
   ogImage = "/img/og-unum.png"
   assinatura = "https://newsletter.profzabot.com.br/f/a545dZ2ju15XUJEPZADLsu40hdd6JGezfYkvHmmJWNs"
@@ -24,7 +24,7 @@ disableKinds = ["taxonomy"]
   sobre_url = "https://www.profzabot.com.br/sobre/"
   # formulário de inscrição embutido na página do boletim (mesmo endereço da assinatura)
   form_embed = "https://newsletter.profzabot.com.br/f/a545dZ2ju15XUJEPZADLsu40hdd6JGezfYkvHmmJWNs"
-  frase_boletim = "Artigos sobre ciência e fé e sobre doutrina católica, enviados por email, sem periodicidade fixa."
+  frase_boletim = "Artigos sobre Ciência & Fé e outros temas da fé católica, enviados por email toda semana."
   # vazio = sem Google Analytics
   ga_id = ""
 
