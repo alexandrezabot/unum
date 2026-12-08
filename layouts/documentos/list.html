@@ -1,0 +1,16 @@
+{{ define "main" }}
+<header class="abertura">
+  <h1>{{ .Title }}</h1>
+  <div class="separador"></div>
+</header>
+<div class="prosa corpo">{{ .Content }}</div>
+<section class="secao">
+  {{ with .RegularPages.ByDate.Reverse }}
+  <div class="cards">
+    {{ range . }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ else }}
+  <p class="vazio centro">Os documentos aparecerão aqui.</p>
+  {{ end }}
+</section>
+{{ end }}

@@ -10,9 +10,7 @@ O Boletim Unum são artigos sobre Ciência & Fé que mando por email, toda seman
 
 {{< figura src="/img/papa.jpg" alt="Prof. Alexandre Zabot com o papa Bento XVI" caption="Com o papa Bento XVI (Roma, 2007), durante a Escola de Verão do Observatório Astronômico do Vaticano." tamanho="grande" pos="centro" >}}
 
-*Unum*, em latim, é o uno, um dos transcendentais ao lado do verdadeiro e do bom. O nome resume a ideia que orienta meu trabalho. A ciência e a fé procuram a mesma verdade, e na vida de quem trabalha com as duas essa unidade aparece naturalmente.
-
-Escrevo sobretudo para o católico que gosta de ciência e às vezes se sente dividido entre dois mundos, mas o Unum está aberto a todas as pessoas de boa vontade. Meu propósito é ensinar com seriedade o que aprendi pelo caminho nos dois campos.
+O nome *Unum* e os princípios que orientam este trabalho estão em [Princípios](/principios/).
 
 ---
 

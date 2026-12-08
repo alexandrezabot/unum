@@ -1,4 +1,6 @@
 {{- $boletim := or (eq .Section "boletim") (hasPrefix .RelPermalink "/boletim/") -}}
+{{- $docs := eq .Section "documentos" -}}
+{{- $princ := eq .RelPermalink "/principios/" -}}
 <header class="topo">
   <a href="{{ "/" | relURL }}" class="topo-logo" aria-label="Unum, página inicial">
     <img src="{{ "img/unum-logo.svg" | relURL }}" width="111" height="34" alt="Unum">
@@ -6,7 +8,9 @@
   <p class="topo-label">{{ site.Params.label }}</p>
   <nav class="menu" aria-label="Principal">
     <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="ativo" aria-current="page"{{ end }}>Início</a>
+    <a href="{{ "/principios/" | relURL }}"{{ if $princ }} class="ativo" aria-current="page"{{ end }}>Princípios</a>
     <a href="{{ "/boletim/" | relURL }}"{{ if $boletim }} class="ativo"{{ if eq .Section "boletim" }}{{ if .IsSection }} aria-current="page"{{ end }}{{ end }}{{ end }}>Boletim</a>
+    <a href="{{ "/documentos/" | relURL }}"{{ if $docs }} class="ativo"{{ if .IsSection }} aria-current="page"{{ end }}{{ end }}>Documentos</a>
     <a href="{{ site.Params.youtube }}" target="_blank" rel="noopener">YouTube</a>
     <a href="{{ site.Params.sobre_url }}" target="_blank" rel="noopener">Sobre mim</a>
   </nav>

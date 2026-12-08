@@ -496,3 +496,15 @@ h3 {
   .arquivo-item { grid-template-columns: 3.6rem 1fr; }
   .arquivo-data { display: none; }
 }
+
+/* ---------- abas Princípios e Documentos (08/12/2026) ---------- */
+.menu { flex-wrap: wrap; row-gap: 0.6rem; }
+.corpo .npar,
+.corpo .npar:visited {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--unum-muted);
+  text-decoration: none;
+  scroll-margin-top: 24px;
+}
+.corpo .npar:hover { color: var(--unum-accent); }

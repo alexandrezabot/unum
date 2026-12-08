@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="documento">
+  <header class="abertura">
+    <p class="label"><a href="{{ "/documentos/" | relURL }}">Documentos</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.linha_fina }}<p class="linha-fina">{{ . }}</p>{{ end }}
+    <div class="separador"></div>
+    <p class="meta">{{ .Date | time.Format ":date_long" }}</p>
+  </header>
+  <div class="prosa corpo">
+    {{ .Content }}
+  </div>
+  <p class="voltar"><a href="{{ "/documentos/" | relURL }}">← Todos os documentos</a></p>
+</article>
+{{ end }}

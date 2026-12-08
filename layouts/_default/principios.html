@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="abertura">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.linha_fina }}<p class="linha-fina">{{ . }}</p>{{ end }}
+  <div class="separador"></div>
+</header>
+<div class="prosa corpo">
+  {{ .Content }}
+</div>
+{{ end }}
