@@ -1,7 +1,7 @@
 ---
 title: "Princípios"
-linha_fina: "O que orienta o Unum, a partir da carta de São João Paulo II ao Pe. Coyne"
-description: "O nome Unum e os princípios que orientam o trabalho do Prof. Alexandre Zabot em Ciência & Fé, a partir da carta de São João Paulo II ao Pe. George Coyne (1988)."
+linha_fina: "O que norteia o Unum"
+description: "O nome Unum e os princípios que orientam o trabalho do Prof. Alexandre Zabot em Ciência & Fé."
 layout: "principios"
 url: "/principios/"
 ---

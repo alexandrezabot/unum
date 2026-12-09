@@ -2,9 +2,9 @@
 title: "Unum"
 ---
 
-Sou o Prof. Alexandre Zabot, professor de Física, Matemática e Astrofísica da UFSC, doutor em Astrofísica. Há muitos anos também ensino sobre a fé católica.
+Sou o Prof. Alexandre Zabot. Sou Físico e fiz doutorado em Astrofísica. Leciono Física, Matemática e Astrofísica da UFSC. Além disso, há muitos anos também ensino sobre a fé católica.
 
-O nome *Unum* e os princípios que orientam este trabalho estão em [Princípios](/principios/).
+Aqui você encontra diversos materiais sobre a relação entre a Ciência & a Fé. Conheça os princípios que orientam este trabalho em [Princípios](/principios/).
 
 {{< figura src="/img/papa.jpg" alt="Prof. Alexandre Zabot com o papa Bento XVI" caption="Com o papa Bento XVI (Roma, 2007), durante a Escola de Verão do Observatório Astronômico do Vaticano." tamanho="grande" pos="centro" >}}
 
