@@ -2,7 +2,7 @@
 title: "Unum"
 ---
 
-Sou o Prof. Alexandre Zabot. Sou Físico e fiz doutorado em Astrofísica. Leciono Física, Matemática e Astrofísica da UFSC. Além disso, há muitos anos também ensino sobre a fé católica.
+Sou o Prof. Alexandre Zabot, físico e doutor em Astrofísica. Leciono Física, Matemática e Astrofísica da UFSC. Além disso, há muitos anos também ensino sobre a fé católica.
 
 Aqui você encontra diversos materiais sobre a relação entre a Ciência & a Fé. Conheça os princípios que orientam este trabalho em [Princípios](/principios/).
 
